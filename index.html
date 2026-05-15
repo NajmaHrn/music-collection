@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Music Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0a0a 0%, #1a1110 50%, #2b1f18 100%);
+            color: #e8dcc8;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Decorative elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(101, 50, 35, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 2px solid #5c4033;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 600;
+            color: #d4a574;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #a89968;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .header-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8b4513, transparent);
+            margin: 20px auto;
+        }
+
+        .tagline {
+            font-size: 0.95em;
+            color: #9d8b7d;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* About section */
+        .about {
+            margin-bottom: 60px;
+            padding: 30px 40px;
+            background: rgba(44, 31, 24, 0.4);
+            border-left: 3px solid #8b4513;
+            border-radius: 2px;
+        }
+
+        .about h2 {
+            font-size: 1.8em;
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .about p {
+            color: #d4c5b5;
+            line-height: 1.9;
+        }
+
+        /* Music grid */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        /* Song card */
+        .song-card {
+            background: linear-gradient(135deg, rgba(58, 42, 35, 0.6) 0%, rgba(44, 31, 24, 0.6) 100%);
+            border: 1px solid #5c4033;
+            border-radius: 4px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top right, rgba(139, 69, 19, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .song-card:hover {
+            border-color: #d4a574;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.15);
+        }
+
+        .song-title {
+            font-size: 1.8em;
+            color: #d4a574;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .song-artist {
+            font-size: 1.1em;
+            color: #a89968;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .spotify-player {
+            margin: 25px 0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .spotify-player iframe {
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .song-notes {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-left: 2px solid #8b4513;
+            margin-top: 20px;
+            border-radius: 2px;
+        }
+
+        .notes-label {
+            font-size: 0.9em;
+            color: #8b4513;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .notes-text {
+            font-size: 1em;
+            color: #d4c5b5;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #5c4033;
+            color: #8b7355;
+            font-size: 0.95em;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-note {
+            color: #6b5d4f;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .music-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .song-card {
+                padding: 25px;
+            }
+
+            .song-title {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Dark mode optimization */
+        @media (prefers-color-scheme: dark) {
+            body {
+                color-scheme: dark;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Najma's type of music</h1>
+            <p class="subtitle">a collection of songs that changed me as a person</p>
+            <div class="header-divider"></div>
+            <p class="tagline">✧ honest, personal, mine ✧</p>
+        </header>
+
+        <!-- About -->
+        <section class="about">
+            <h2>About this collection</h2>
+            <p>these are songs that have shaped who i am. each one carries a memory, a feeling, a moment in time. some make me want to scream, others make me cry. all of them are important to me.</p>
+        </section>
+
+        <!-- Music Grid -->
+        <section class="music-grid">
+            <!-- Song 1: Ethel Cain - Strangers, Nettles -->
+            <div class="song-card">
+                <h3 class="song-title">Strangers, Nettles</h3>
+                <p class="song-artist">Ethel Cain</p>
+                
+                <div class="spotify-player">
+                    <iframe src="https://open.spotify.com/embed/track/5Cc0Pe8p7c2OJxMj07ywvc?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="song-notes">
+                    <div class="notes-label">Why I love it</div>
+                    <div class="notes-text">i love this so very very very veryy much karena aku belajar solo gitarnya yang bener bener seruu banget buat di pelajari, vibes solo guitarnya kaya mau melayang gitu.. seru buat teriak teriak jadi aku suka banget sama lagunya!</div>
+                </div>
+            </div>
+
+            <!-- Song 2: Ethel Cain - Nettles -->
+            <div class="song-card">
+                <h3 class="song-title">Nettles</h3>
+                <p class="song-artist">Ethel Cain</p>
+                
+                <div class="spotify-player">
+                    <iframe src="https://open.spotify.com/embed/track/02kTd6gB8IsBwPygDTHE4c?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="song-notes">
+                    <div class="notes-label">Why I love it</div>
+                    <div class="notes-text">in my opinion ini salah satu lagu yang bikin aku sedih, banget. especially karena how much i yearn for the love i wanted, jadii ni lagu sangat sangat spesial buat akuu</div>
+                </div>
+            </div>
+
+            <!-- Song 3: Julia Wolf - In My Room -->
+            <div class="song-card">
+                <h3 class="song-title">In My Room</h3>
+                <p class="song-artist">Julia Wolf</p>
+                
+                <div class="spotify-player">
+                    <iframe src="https://open.spotify.com/embed/track/2Ui2JtVjnbHZuExldryCOA?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="song-notes">
+                    <div class="notes-label">Why I love it</div>
+                    <div class="notes-text">suka banget sama lagu ini karena aku nonton series yellowjackets, terus ada editor niche yang edit series itu pake lagu ini, setiap aku mandi, masak, bersih bersih selalu sambil dengerin in my room</div>
+                </div>
+            </div>
+
+            <!-- Song 4: Chappell Roan - The Subway -->
+            <div class="song-card">
+                <h3 class="song-title">The Subway</h3>
+                <p class="song-artist">Chappell Roan</p>
+                
+                <div class="spotify-player">
+                    <iframe src="https://open.spotify.com/embed/track/2SsY5k7UWFqgye3PUMG3Oq?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="song-notes">
+                    <div class="notes-label">Why I love it</div>
+                    <div class="notes-text">Relate. that is it.</div>
+                </div>
+            </div>
+
+            <!-- Song 5: Hozier - I Carrion -->
+            <div class="song-card">
+                <h3 class="song-title">I Carrion</h3>
+                <p class="song-artist">Hozier</p>
+                
+                <div class="spotify-player">
+                    <iframe src="https://open.spotify.com/embed/track/6EGJWumbIeQvcShDwvWfPU?utm_source=generator" width="100%" height="152" frameBOrder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+
+                <div class="song-notes">
+                    <div class="notes-label">Why I love it</div>
+                    <div class="notes-text">funny karena ini sebenernya gara gara temen aku bikin notes ig dengan lagu ini, gasengaja dengerin dan ternyata bagus banget.. i started to love hozier because specifically i heard that song for the first time!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>✧ my music, my story, my heart ✧</p>
+            <p class="footer-note">made with love • 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
